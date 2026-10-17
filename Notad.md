@@ -1130,3 +1130,71 @@ if __name__ == "__main__":
 Cuando ejecutas este archivo directamente, se imprime la prueba. Pero si lo importas desde otro archivo con `from modulos_funcion import sumar`, ese bloque no se ejecuta automáticamente, porque no es el archivo principal.
 
 En resumen, un módulo ayuda a reutilizar funciones y organizar mejor el código. `if __name__ == "__main__"` sirve para ejecutar solo cierto código cuando el archivo se corre directamente, y `from ... import ...` permite traer funciones de otro archivo para usarlas en el actual.
+
+### Argumentos por nombre y valores predeterminados
+
+Al llamar una función, podemos indicar los argumentos por nombre para dejar claro a qué parámetro corresponde cada valor y cambiar su orden. También podemos definir valores predeterminados para parámetros opcionales.
+
+```python
+def presentar(nombre, edad=0):
+    print(f"{nombre}, {edad} años")
+
+presentar(edad=25, nombre="Ana")
+presentar("Luis")  # Usa la edad predeterminada: 0
+```
+
+### Argumentos variables: `*args` y `**kwargs`
+
+`*args` permite recibir una cantidad variable de argumentos posicionales y los reúne en una tupla. `**kwargs` permite recibir una cantidad variable de argumentos por palabra clave y los reúne en un diccionario.
+
+```python
+def sumar_numeros(*args):
+    return sum(args)
+
+print(sumar_numeros(2, 4, 6))  # 12
+```
+
+```python
+def mostrar_datos(**kwargs):
+    for clave, valor in kwargs.items():
+        print(clave, valor)
+
+mostrar_datos(nombre="Ana", edad=25)
+```
+
+### Regresar varios valores
+
+Al escribir varios valores separados por comas en `return`, Python los agrupa en una tupla. Por ejemplo, `return "Sandra", "Jimenez"` equivale a `return ("Sandra", "Jimenez")`: la función devuelve una sola tupla con dos elementos. Luego podemos desempaquetarla y asignar cada elemento a una variable; la cantidad de variables debe coincidir con la cantidad de elementos.
+
+```python
+def obtener_nombre_completo():
+    return "Sandra", "Jimenez"
+
+persona = obtener_nombre_completo()
+print(persona)  # ("Sandra", "Jimenez")
+
+nombre, apellido = persona
+print(nombre, apellido)
+```
+
+### Funciones recursivas
+
+Una función recursiva es una función que se llama a sí misma para resolver un problema dividiéndolo en partes más pequeñas. Para que termine correctamente, debe tener:
+
+- **Caso base:** la condición que detiene las llamadas recursivas.
+- **Caso recursivo:** la parte en la que la función se vuelve a llamar, acercándose al caso base.
+
+Por ejemplo, el factorial de un número entero no negativo se calcula multiplicando ese número por el factorial del número anterior. El factorial de `0` es `1`, y ese es el caso base:
+
+```python
+def factorial(n):
+    if n == 0:  # Caso base
+        return 1
+    return n * factorial(n - 1)  # Caso recursivo
+
+print(factorial(5))  # 120
+```
+
+Al ejecutar `factorial(5)`, la función calcula `5 * factorial(4)`, luego `4 * factorial(3)`, y continúa hasta llegar a `factorial(0)`. Desde ahí, las llamadas terminan y se devuelve el resultado.
+
+Es importante que las llamadas avancen hacia el caso base. Si la función nunca lo alcanza, seguirá llamándose hasta que Python genere un error `RecursionError`. Para problemas sencillos o con muchas repeticiones, un ciclo `for` o `while` puede ser más fácil de entender y evitar demasiadas llamadas.

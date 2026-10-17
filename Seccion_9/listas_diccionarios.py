@@ -7,9 +7,10 @@ lista = [
             "edad":21
         },
         
-        {"nombre":"Alejandro", 
-         "apellido":"Reyes", 
-         "edad": 21
+        {
+            "nombre":"Alejandro", 
+            "apellido":"Reyes", 
+            "edad": 21
         }
 ]
 
@@ -28,5 +29,6 @@ print()
 
 for contador, persona in enumerate(lista):
     print(f"{contador} - Persona : {persona}")
+    print(persona)
     print(f"Detalle: Nombre : {persona.get("nombre")}, Apellido : {persona.get("apellido")}, Edad : {persona.get("edad")}")
 
